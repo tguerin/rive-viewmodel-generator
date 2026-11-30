@@ -97,9 +97,6 @@ void main() {
     expect(code, contains('void valueListener(bool value) => controller.add(null);'));
   });
 
-  // A newer image load on the same property cancels the pending one and
-  // registers its own entry. When the cancelled load unwinds, it must not
-  // remove the newer load's entry, or `dispose()` can no longer cancel it.
   test('a superseded image load only clears its own pending entry', () async {
     final code = await generate(
       ViewModelModel(
@@ -124,7 +121,6 @@ void main() {
         'if (identical(_pendingImageLoads[propertyName]?.completer, completer))',
       ),
     );
-    // The only unconditional removal is the cancel helper's own.
     expect(
       'final pending = _pendingImageLoads.remove(propertyName);'
           .allMatches(code)
