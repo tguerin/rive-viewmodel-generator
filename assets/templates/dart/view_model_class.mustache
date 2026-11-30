@@ -652,7 +652,10 @@ class {{className}}{{#useInterface}} implements RiveViewModel{{/useInterface}} {
     } catch (_) {
       return;
     } finally {
-      _pendingImageLoads.remove(propertyName);
+      // A newer load may have cancelled this one and registered its own entry.
+      if (identical(_pendingImageLoads[propertyName]?.completer, completer)) {
+        _pendingImageLoads.remove(propertyName);
+      }
     }
 
     if (_disposed) {
